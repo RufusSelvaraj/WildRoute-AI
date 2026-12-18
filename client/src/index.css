@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-sand-50 font-sans text-forest-900 antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-forest-100 bg-white shadow-card;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-amberx-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-forest-800 text-white hover:bg-forest-700 active:bg-forest-900;
+  }
+  .btn-amber {
+    @apply btn bg-amberx-500 text-forest-950 hover:bg-amberx-400 active:bg-amberx-600;
+  }
+  .btn-ghost {
+    @apply btn border border-forest-200 bg-white text-forest-800 hover:bg-forest-50;
+  }
+  .label {
+    @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-forest-600;
+  }
+  .input {
+    @apply w-full rounded-xl border border-forest-200 bg-white px-3 py-2 text-sm text-forest-900 focus:border-forest-500 focus:outline-none focus:ring-2 focus:ring-forest-200;
+  }
+}
+
+/* Leaflet polish */
+.leaflet-container {
+  font-family: Inter, system-ui, sans-serif;
+  background: #e9efe9;
+}
+.leaflet-tooltip {
+  border-radius: 10px;
+  border: 0;
+  box-shadow: 0 6px 20px rgba(20, 42, 30, 0.25);
+  padding: 6px 10px;
+  font-weight: 600;
+  color: #142a1e;
+}
+.leaflet-container.crosshair {
+  cursor: crosshair;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-softpulse,
+  .animate-rise {
+    animation: none !important;
+  }
+}
